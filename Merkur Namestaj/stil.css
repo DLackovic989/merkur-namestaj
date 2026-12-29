@@ -16,7 +16,7 @@ header .row{height:88px}.logo{width:168px}nav{gap:clamp(20px,2.6vw,48px)}nav a,.
 #filters button:hover,#parts button:hover{border-color:var(--coffee)}
 #filters [aria-pressed=true],#parts [aria-pressed=true]{background:var(--coffee);border-color:var(--coffee);color:white}
 #sort{background:transparent;border:none;width:auto;padding:8px;font-size:14px}
-#grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 24px}.card{text-align:left}.photo{display:block;position:relative;overflow:hidden;aspect-ratio:4/3;border-radius:16px;background:var(--sand)}.photo img{width:100%;transition:transform .55s cubic-bezier(.2,.8,.2,1)}.card:hover img{transform:scale(1.045)}.photo svg{position:absolute;top:16px;right:16px;border-radius:50%;background:white;width:40px;height:40px;padding:10px}.card:hover svg{background:var(--coffee);color:white}.card .row{margin-top:16px}.card .muted{margin-top:8px;color:var(--muted);font-size:14px}.title{font-size:34px}.card b{font-size:18px;font-weight:500}
+#grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 24px}.card{text-align:left}.photo{display:block;position:relative;overflow:hidden;aspect-ratio:4/3;border-radius:16px;background:var(--sand)}.photo img{width:100%;transition:transform .55s cubic-bezier(.2,.8,.2,1)}.photo svg{position:absolute;top:16px;right:16px;border-radius:50%;background:white;width:40px;height:40px;padding:10px}.card:hover svg{background:var(--coffee);color:white}.card .row{margin-top:16px}.card .muted{margin-top:8px;color:var(--muted);font-size:14px}.title{font-size:34px}.card b{font-size:18px;font-weight:500}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center}.split p,.spec p{margin:24px 0}.split .over{margin-bottom:24px}#detalji{background:var(--sand);overflow:hidden}#detalji .wrap{padding-block:80px}.visual{margin-left:-8%;margin-right:-8%}#parts{margin-top:32px}#partText{min-height:5em}#samples{flex-wrap:wrap;gap:16px;margin:32px 0;max-width:472px}#samples button{width:52px;height:52px;border-radius:50%}#samples img{width:100%;height:100%;object-fit:cover;border-radius:50%}#samples [aria-pressed=true],#thumbs [aria-pressed=true]{outline:2px solid var(--coffee);outline-offset:4px}
 figure{position:relative}figure img{width:100%;aspect-ratio:1.18;object-fit:cover;border-radius:16px}figcaption{position:absolute;bottom:24px;left:24px;background:var(--paper);padding:12px 24px;border-radius:32px;font-size:16px}
 #pitanja{border-top:1px solid var(--border);align-items:start}details{border-bottom:1px solid var(--border);padding:8px 0}summary{display:flex;justify-content:space-between;gap:16px;align-items:center;list-style:none;font-size:19px;min-height:64px}summary::-webkit-details-marker{display:none}details p{margin:8px 0 16px!important}details .line{margin-bottom:16px}
@@ -219,17 +219,31 @@ body:has(nav.open){overflow:hidden}
 html,body{overflow-x:clip}
 
 /* Kolekcija */
-#grid .card{display:flex;flex-direction:column;justify-content:end;aspect-ratio:1;padding:0 0 20px;color:#fff;background:#42352c}
-#grid .photo,#grid .photo:after{position:absolute;inset:0;aspect-ratio:auto}
-#grid .photo img{height:100%;width:100%;object-fit:cover;mix-blend-mode:normal}
-#grid .photo:after{content:"";background:linear-gradient(transparent 48%,rgba(19,12,8,.15) 61%,rgba(19,12,8,.88) 100%)}
-#grid .photo svg{border:1px solid #ffffffc9;background:#241b1466;color:#fff;transition:background .25s,color .25s}
+#grid .card{container-type:inline-size;display:block;position:relative;min-width:0;padding:0;background:#41352d;color:white}
+#grid .photo{width:100%;aspect-ratio:1;isolation:isolate;background:#f5eee8}
+#grid .scene{position:absolute;isolation:isolate;inset:0;overflow:hidden;transform-origin:50% 50%;transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+#grid .photo img{position:absolute;display:block;width:100%;mix-blend-mode:normal;transform:none;transition:none}
+/* Extend only the room above and below wide photos. Keep the bed at its original proportions. */
+#grid .productShot{inset:0;height:100%;object-fit:cover}
+#grid .scene:has(.productShot:not([src^="ambijent-"])) .productShot{top:12%;height:75%}
+#grid .scene:has(.productShot:not([src^="ambijent-"])):before,
+#grid .scene:has(.productShot:not([src^="ambijent-"])):after{
+ content:"";position:absolute;left:0;width:100%;z-index:1;background-image:var(--room);background-repeat:no-repeat;
+}
+#grid .scene:before{top:0;height:19.5%;background-size:100% 1000%;background-position:center top}
+#grid .scene:after{bottom:0;height:17.5%;background-size:100% 1666.6667%;background-position:center bottom}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ #grid .card:hover .scene{transform:scale(1.1)}
+}
+#grid .photo:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 48%,rgba(19,12,8,.15) 65%,rgba(19,12,8,.54) 84%,rgba(19,12,8,.88) 100%);pointer-events:none}
+#grid .photo svg{z-index:1;border:1px solid #ffffffc9;background:#241b1466;color:white;transition:background .25s,color .25s}
 #grid .card:is(:hover,:focus-visible) svg{background:white;color:var(--coffee)}
+#grid .cardInfo{position:absolute;inset:auto 0 0;padding-bottom:20px;pointer-events:none}
 #grid .card .row{width:100%;position:relative;align-items:baseline;margin:0;text-shadow:0 1px 5px #140d0766}
 #grid .card .muted{margin-top:8px;color:#fff}
+@media(max-width:1150px){#grid .cardInfo{padding-bottom:16px}#grid .card .muted{font-size:13px}}
+@container (max-width:345px){#grid .title{font-size:clamp(19px,7cqw,24px)}#grid .cardInfo b{font-size:16px}}
 #grid .card:focus-visible{outline:3px solid var(--coffee);outline-offset:4px}
-@media(max-width:1150px){#grid .card{padding-bottom:16px}#grid .card .muted{font-size:13px}}
-@media(prefers-reduced-motion:reduce){#grid .card:hover img{transform:none}}
 
 .about-media{position:relative;display:grid;gap:16px;margin:0}
 .about-media img{display:block;width:100%;height:auto;aspect-ratio:1.77}

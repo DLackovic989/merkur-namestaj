@@ -55,7 +55,13 @@ function cards(){
  let ids=order.filter(i=>[true,i!==0,data[i].custom,shots[i].length>1][filter])
  const sort=+$('#sort').value
  if(sort)ids.sort((a,b)=>!data[a].size||!data[b].size?Number(!!data[b].size)-Number(!!data[a].size):sort*(data[a].opts[0][1]-data[b].opts[0][1]))
- $('#grid').innerHTML=ids.map(i=>'<button class="card" data-bed="'+i+'"><span class="photo"><img loading="lazy" width="1448" height="1086" src="'+(newFrames.includes(i)?img(shots[i][filter===3?1:0]):(filter===3?img(shots[i][1]):img('ambijent-'+files[i])))+'" alt="'+names[i]+(filter===3?' - otvorena kutija':' u ambijentu')+'">'+icon('up')+'</span><span class="row"><span class="title">'+names[i]+'</span><b>'+base(i)+'</b></span><span class="row muted"><span>'+(data[i].size?dims(i)[0]:'Mere na upit')+'</span><span>'+(i===0?'Sa dušekom':!data[i].size?'':'Bez dušeka')+'</span></span></button>').join('')
+ $('#grid').innerHTML=ids.map(i=>{
+  const src=img(filter===3?shots[i][1]:newFrames.includes(i)?shots[i][0]:'ambijent-'+files[i])
+  const alt=names[i]+(filter===3?' - otvorena kutija':' u ambijentu')
+  return '<button class="card" data-bed="'+i+'"><span class="photo"><span class="scene" style="--room:url('+src+')">'+
+   '<img class="productShot" loading="lazy" src="'+src+'" alt="'+alt+'"></span>'+icon('up')+'</span>'+
+   '<span class="cardInfo"><span class="row"><span class="title">'+names[i]+'</span><b>'+base(i)+'</b></span><span class="row muted"><span>'+(data[i].size?dims(i)[0]:'Mere na upit')+'</span><span>'+(i===0?'Sa dušekom':!data[i].size?'':'Bez dušeka')+'</span></span></span></button>'
+ }).join('')
 }
 all('#filters button').forEach((b,i)=>b.onclick=()=>{filter=i;all('#filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));cards()})
 $('#sort').onchange=cards;cards()
