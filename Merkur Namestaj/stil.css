@@ -258,7 +258,7 @@ header .row>a:first-child{display:grid;place-items:center;flex:none;width:76px;h
 footer .footer-outline{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(400px,88vw);height:auto;aspect-ratio:1;z-index:-2;opacity:.11;pointer-events:none;stroke:none}
 .visual{overflow:hidden;border-radius:20px}
 #detailPhoto,#tryPhoto,#receipt img,#pair img{aspect-ratio:4/3;object-fit:cover;object-position:50% 36%;mix-blend-mode:normal}
-#detailPhoto.headboard{transform:scale(1.75);transform-origin:90% 4%}
+
 #receipt img{border-radius:16px;margin-bottom:16px}
 .faq-intro{overflow:hidden}
 .faq-img{object-position:50% 22%}
@@ -306,3 +306,7 @@ footer .footer-outline{position:absolute;top:50%;left:50%;transform:translate(-5
 @media(prefers-reduced-motion:reduce){
   #pitanja details::details-content{transition:none}
 }
+
+#thumbs:has(button:nth-child(5)){gap:clamp(6px,1vw,12px)}#thumbs:has(button:nth-child(5)) button{width:min(13%,72px);min-width:0}#thumbs:has(button:nth-child(5)) img{width:100%;aspect-ratio:4/3;object-fit:cover}
+
+.card .row{gap:8px}.card .row b{white-space:nowrap}.card .title{overflow-wrap:break-word;text-wrap:balance}.spec h2{text-wrap:balance}#pair select{max-width:100%}
