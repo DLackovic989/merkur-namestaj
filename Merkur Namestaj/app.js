@@ -25,7 +25,30 @@ document.addEventListener('click',e=>{
  if(e.target.closest('[data-compare]'))compare()
 })
 document.onkeydown=e=>{if(e.key==='Escape')menu(false)}
-function swipe(el,fn){let x,y;el.ontouchstart=e=>{x=e.touches[0].clientX;y=e.touches[0].clientY};el.ontouchend=e=>{let d=x-e.changedTouches[0].clientX;if(Math.abs(d)>56&&Math.abs(d)>Math.abs(y-e.changedTouches[0].clientY))fn(Math.sign(d))}}
+function swipe(el,change){
+ let start=null
+ el.draggable=false
+ el.onpointerdown=e=>{
+  if(!e.isPrimary){start=null;return}
+  if(e.button!==0)return
+  start={id:e.pointerId,x:e.clientX,y:e.clientY}
+  el.setPointerCapture(e.pointerId)
+ }
+ el.onpointercancel=el.onlostpointercapture=e=>{
+  if(start?.id===e.pointerId)start=null
+ }
+ el.onpointerup=e=>{
+  if(start?.id!==e.pointerId)return
+  const dx=start.x-e.clientX,dy=start.y-e.clientY
+  start=null
+  if(Math.abs(dx)<Math.max(24,Math.min(42,el.clientWidth*.08)) || Math.abs(dx)<Math.abs(dy)*1.25)return
+  const step=Math.sign(dx)
+  change(step)
+  if(el.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   el.animate([{transform:'translateX('+step*6+'%)',opacity:.65},{transform:'translateX(0)',opacity:1}],{duration:180,easing:'ease-out'})
+  }
+ }
+}
 all('[data-filter]').forEach(a=>a.onclick=()=>all('#filters button')[a.dataset.filter].click())
 let filter=0
 function cards(){
@@ -243,9 +266,11 @@ function markSwatches(el,j){Array.from(el.children).forEach((b,n)=>b.setAttribut
 
 
 function openBed(i,fromGrid=false){
- const d=data[i],name=names[i],images=shots[i]
+ const d=data[i],name=names[i]
+ const images=shots[i].length===1?[shots[i][0],'ambijent-'+files[i]]:shots[i]
+ const photoLabel=k=>images[k].startsWith('ambijent-')?name+' u ambijentu':caption(i,k)
  let j=choices[i],photo=0
- $('#inside').innerHTML='<div class="product"><div class="gallery"><img id="mainPhoto" alt=""><div id="thumbs">'+(images.length>1?images.map((f,k)=>'<button><img src="'+img(f)+'" alt="'+caption(i,k)+'"></button>').join(''):'')+'</div></div><div class="spec"><div class="over">'+('Francuski ležaj')+'</div><h2 id="modalTitle">'+name+'</h2><p>'+descriptions[i]+'</p><dl>'+(d.size?dims(i).map((v,k)=>'<div><dt>'+labels[k]+'</dt><dd>'+v+'</dd></div>').join(''):'')+(d.thick?'<div><dt>Visina dušeka</dt><dd>'+d.thick+' cm</dd></div>':'')+'</dl><fieldset><legend>Varijanta i cena</legend>'+d.opts.map((o,k)=>'<label><input type="radio" name="ver" value="'+k+'">'+o[0]+'<b>'+cost(o)+'</b></label>').join('')+'</fieldset><p id="composition" aria-live="polite"></p><button class="btn" id="choose">Izaberite za upit '+icon('arr')+'</button><p>'+(d.text||'')+(d.custom?' Za izradu po meri zatražite posebnu cenu.':'')+'</p></div></div>'
+ $('#inside').innerHTML='<div class="product"><div class="gallery"><div class="photoStage"><img id="mainPhoto" alt=""><span id="photoCount" aria-live="polite" aria-atomic="true"></span></div><div id="thumbs">'+(images.length>1?images.map((f,k)=>'<button><img src="'+img(f)+'" alt="'+photoLabel(k)+'"></button>').join(''):'')+'</div></div><div class="spec"><div class="over">'+('Francuski ležaj')+'</div><h2 id="modalTitle">'+name+'</h2><p>'+descriptions[i]+'</p><dl>'+(d.size?dims(i).map((v,k)=>'<div><dt>'+labels[k]+'</dt><dd>'+v+'</dd></div>').join(''):'')+(d.thick?'<div><dt>Visina dušeka</dt><dd>'+d.thick+' cm</dd></div>':'')+'</dl><fieldset><legend>Varijanta i cena</legend>'+d.opts.map((o,k)=>'<label><input type="radio" name="ver" value="'+k+'">'+o[0]+'<b>'+cost(o)+'</b></label>').join('')+'</fieldset><p id="composition" aria-live="polite"></p><button class="btn" id="choose">Izaberite za upit '+icon('arr')+'</button><p>'+(d.text||'')+(d.custom?' Za izradu po meri zatražite posebnu cenu.':'')+'</p></div></div>'
  let selected=fabric.selectedIndex-1
  $('.gallery').insertAdjacentHTML('beforeend','<div class="fabricBox"><div class="row"><strong id="fabricName" aria-live="polite"></strong><button id="original">Original</button></div><div id="swatches" class="swatches"></div><small class="previewNote">Prikaz je približan. Dostupnost i nijansu proverite na uzorku.</small></div>')
  createSwatches($('#swatches'),k=>{selected=k;display(0)})
@@ -253,14 +278,15 @@ function openBed(i,fromGrid=false){
  function display(n){
  photo=(n+images.length)%images.length
  const target=$('#mainPhoto')
+ $('#photoCount').textContent=(photo+1)+' / '+images.length
  if(photo===0)showFabric(target,i,selected)
- else{target.dataset.view='original';target.removeAttribute('aria-busy');target.src=img(images[photo]);target.alt=name+' — '+caption(i,photo)}
+ else{target.dataset.view='original';target.removeAttribute('aria-busy');target.src=img(images[photo]);target.alt=name+' — '+photoLabel(photo)}
  $('#fabricName').textContent=selected<0?'Izaberite štof':fabrics[selected]
  markSwatches($('#swatches'),selected)
  $('.fabricBox .previewNote').textContent=photo?'Originalni kadar. Izaberite štof za prikaz na celom ležaju.':'Približan prikaz presvlake. Nijansu proverite na fizičkom uzorku.'
  all('#thumbs button').forEach((b,k)=>b.setAttribute('aria-pressed',k===photo))
  }
- all('#thumbs button').forEach((b,k)=>b.onclick=()=>display(k));display(filter===3&&images.length>1&&fromGrid?1:0);swipe($('#mainPhoto'),k=>display(photo+k))
+ all('#thumbs button').forEach((b,k)=>b.onclick=()=>display(k));display(filter===3&&shots[i].length>1&&fromGrid?1:0);swipe($('#mainPhoto'),k=>display(photo+k))
  function choose(k){j=k;all('fieldset input')[j].checked=true;$('#composition').textContent=d.opts[j][2]}
  all('fieldset input').forEach((r,k)=>r.onchange=()=>choose(k));choose(j)
  $('#choose').onclick=()=>{choices[i]=j;model.selectedIndex=i;fabric.selectedIndex=selected+1;populate();update();modal.close();location.hash='upit';$('#upit').scrollIntoView();model.focus({preventScroll:true})}
@@ -343,3 +369,12 @@ $('form').onsubmit=e=>{
  if('ResizeObserver' in window)new ResizeObserver(schedule).observe(document.body)
  refresh()
 })()
+
+
+const backToTop = document.getElementById('backToTop')
+function updateBackToTop(){
+ backToTop.classList.toggle('visible',window.scrollY > 400)
+}
+window.addEventListener('scroll',updateBackToTop,{passive:true})
+window.addEventListener('pageshow',updateBackToTop)
+updateBackToTop()
