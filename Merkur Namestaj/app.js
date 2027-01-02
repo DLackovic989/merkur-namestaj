@@ -2,7 +2,7 @@ const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
 const modal=$('#modal'),model=$('#model'),variant=$('#variant'),fabric=$('#fabric'),message=$('#message')
 const files=['bubble','elegance','verona-plus','fano','milano','merkur','lux','elit','verona','bolonja','lion','monako']
 const shots=files.map((f,i)=>i===5?['Merkur1','merkur-otvoren','merkur-bez-duseka','merkur-uzglavlje']:[f,...([1,6,7].includes(i)?[]:[f+'-otvoren']),...([0,2,4].includes(i)?[f+'-kutija']:[])])
-const descriptions=['Meko zaobljene ivice, prošiveno uzglavlje i okvir presvučen istim štofom.','Visoko uzglavlje s pravilnim poljima i ravan okvir širine 162 cm.','Uska, uspravna polja naglašavaju visinu tapaciranog uzglavlja.','Dijagonalni šavovi spajaju se u sredini uzglavlja. Ispod podnice je kutija duboka 25 cm.','Kose linije na uzglavlju prate široku površinu presvučenu štofom. Ispod dušeka je kutija duboka 25 cm.','Duboko prošiveno uzglavlje visine 138 cm.','Uzglavlje visoko 140 cm prošiveno je u uskim vertikalnim poljima.','Model uzglavlja Helena. Dijamantski prošiveno uzglavlje i kutija u istom uzorku, na hromiranim nogama.']
+const descriptions=['Meko zaobljene ivice, prošiveno uzglavlje i okvir presvučen istim štofom.','Visoko uzglavlje s pravilnim poljima i ravan okvir širine 162 cm.','Uska, uspravna polja naglašavaju visinu tapaciranog uzglavlja.','Dijagonalni šavovi spajaju se u sredini uzglavlja. Ispod podnice je kutija duboka 25 cm.','Kose linije na uzglavlju prate široku površinu presvučenu štofom. Ispod dušeka je kutija duboka 25 cm.','Duboko prošiveno uzglavlje visine 138 cm.','Dva široka polja na uzglavlju visokom 140 cm uokvirena su užim vertikalnim panelima. Na fotografiji je model sa dušekom Hibrid Lux visine 33 cm.','Model uzglavlja Helena. Dijamantski prošiveno uzglavlje i kutija u istom uzorku, na hromiranim nogama.']
 const img=f=>f+'.jpg',swatch=i=>(17+i)+'.webp',icon=id=>'<svg aria-hidden="true"><use href="#'+id+'"/></svg>'
 const cost=o=>o[1]?o[1]+' €':'Na upit',base=i=>(data[i].opts.length>1?'Od ':'')+cost(data[i].opts[0])
 const names=beds.map(b=>b[0]),order=[0,3,1,4,6,5,7,8,2,9,10,11],choices=data.map(()=>0)
@@ -12,10 +12,11 @@ shots[0]=['Bubble_1','bubble-otvoren','bubble-bez-duseka','bubble-uzglavlje','bu
 descriptions.push('Šest širokih polja na uzglavlju, vitke crne nogice i dve odvojene kutije za posteljinu.')
 Object.assign(shots,{"1":["elegance-1","elegance-otvoren","elegance-uzglavlje","elegance-detalj","elegance-mehanizam"],"2":["verona-plus-1","verona-plus-otvoren","verona-plus-bez-duseka","verona-plus-uzglavlje","verona-plus-detalj","verona-plus-mehanizam"],"8":["verona-1","verona-otvoren","verona-bez-duseka","verona-detalj","verona-mehanizam"]})
 descriptions.push('Zaobljeni vrhovi uzglavlja prate uska vertikalna polja. Nogice i ručice su u zlatnoj boji.','Uzglavlje sa tri reda prošivenih polja i dve odvojene kutije za posteljinu.','Mekani tapacirani okvir sa širokim poljima i uzglavlje sa uspravnim šavovima.')
-Object.assign(shots,{"3":["fano-1","fano-otvoren","fano-bez-duseka","fano-uzglavlje","fano-detalj","fano-mehanizam"],"9":["bolonja-1","bolonja-otvoren","bolonja-detalj","bolonja-mehanizam"],"10":["lion-1","lion-otvoren","lion-bez-duseka","lion-uzglavlje","lion-detalj","lion-mehanizam"],"11":["monako-1","monako-otvoren"]})
-const newFrames=[0,1,2,3,5,8,9,10,11]
+Object.assign(shots,{"3":["fano-1","fano-otvoren","fano-bez-duseka","fano-uzglavlje","fano-detalj","fano-mehanizam"],"9":["bolonja-1","bolonja-otvoren","bolonja-detalj","bolonja-mehanizam"],"10":["lion-v31-1","lion-otvoren","lion-bez-duseka","lion-uzglavlje","lion-detalj","lion-mehanizam"],"11":["monako-1","monako-otvoren"]})
+shots[6]=['lux-1','lux-otvoren','lux-bez-duseka','lux-uzglavlje','lux-detalj','lux-bok','lux-mehanizam']
+const newFrames=[0,1,2,3,5,6,8,9,10,11]
 const shotLabel=f=>f.endsWith('-1')?'u spavaćoj sobi':f.endsWith('-otvoren')?'otvorene kutije za posteljinu':f.endsWith('-bez-duseka')?'okvir bez dušeka':f.endsWith('-uzglavlje')?'tapacirano uzglavlje':f.endsWith('-detalj')?'detalj štofa i dušeka':'kutija i mehanizam za podizanje'
-const caption=(i,j)=>[1,2,3,8,9,10,11].includes(i)?names[i]+' – '+shotLabel(shots[i][j]):i===0?['Bubble u modernoj spavaćoj sobi','Podignuta podnica sa dušekom','Latoflex letvice bez dušeka','Tapacirano uzglavlje','Detalj štofa i dušeka','Kutija i mehanizam za podizanje'][j]:i===5?['Merkur u modernoj spavaćoj sobi','Otvorene kutije za posteljinu','Okvir bez dušeka','Detalj uzglavlja'][j]:['Ležaj','Podignuta podnica','Kutija za posteljinu'][j]
+const caption=(i,j)=>i===6?'Euro Box Lux – '+['dušek Hibrid Lux u modernoj spavaćoj sobi','otvorene kutije i podnica presvučena crnim platnom','okvir bez dušeka','tapacirano uzglavlje','dušek Hibrid Lux i dve ručice za podizanje','bočna strana dušeka Hibrid Lux','mehanizam za podizanje i crno platno'][j]:[1,2,3,8,9,10,11].includes(i)?names[i]+' – '+shotLabel(shots[i][j]):i===0?['Bubble u modernoj spavaćoj sobi','Podignuta podnica sa dušekom','Latoflex letvice bez dušeka','Tapacirano uzglavlje','Detalj štofa i dušeka','Kutija i mehanizam za podizanje'][j]:i===5?['Merkur u modernoj spavaćoj sobi','Otvorene kutije za posteljinu','Okvir bez dušeka','Detalj uzglavlja'][j]:['Ležaj','Podignuta podnica','Kutija za posteljinu'][j]
 function menu(b){$('#menu').setAttribute('aria-expanded',b);$('#links').classList.toggle('open',b)}
 $('#menu').onclick=()=>menu(!$('#links').classList.contains('open'))
 document.addEventListener('click',e=>{
@@ -141,8 +142,9 @@ const merkurFabric=[
 'M224 436 Q570 604 627 620 Q651 626 680 620 L810 599 1331 500 1328 605 Q1326 607 1310 610 L669 772 Q632 783 590 758 L229 535 Z M275 506 L282 508 285 520 280 525 275 521 Z M469 604 Q479 605 477 624 Q470 637 465 622 Q462 607 469 604 Z',
 'M226 530 L584 752 Q632 779 672 769 L1326 602 1329 624 1325 747 Q1324 752 1310 756 L657 977 Q645 981 633 971 L390 771 L229 643 Z M822 743 L892 725 891 750 822 769 Z M1177 651 L1227 638 1227 659 1177 674 Z'
 ]
-const evMid={1:152,2:95,8:124}
+const evMid={6:24,1:152,2:95,8:124}
 const evMask={
+6:["M695 432V243Q695 235 704 235L1192 205Q1217 202 1217 215L1216 708 1200 713 1198 463Q1152 445 695 432Z","M151 471 Q370 498 677 510 L715 510 1192 461 Q1201 467 1201 502 L758 568 Q702 579 655 573 L147 517 Q145 479 151 471Z","M147 563 Q382 601 647 635 Q700 642 753 632 L1200 544 1201 588 708 712 665 712 149 614 Z","M131 622 Q131 615 150 615 L665 704 Q686 708 713 702 L1199 583 1214 592 1215 708 704 918 132 767Z M217 639L260 646 260 668 217 660Z M490 688L548 698 547 723 490 712Z"],
 1:['M719 481L720 289Q721 280 729 279L1237 233Q1262 231 1261 246L1266 728 1251 729 1244 510Q1170 499 719 481Z',
 'M112 528Q300 560 697 583L1247 514 1247 604 704 741 679 740 113 632Z M904 606L915 605 917 626 904 630Z M1160 561L1169 560 1168 579 1160 578Z',
 'M105 641L115 631 690 739 708 739 1249 601 1256 607 1260 730 694 989 400 895 105 795Z M189 661L230 669 230 692 189 683Z M464 717L526 729 525 759 464 746Z'],
@@ -154,7 +156,7 @@ const evMask={
 'M109 641L120 631 701 708 714 708 1192 604 1198 730 703 902 109 781Z M205 657L246 663 246 681 205 675Z M492 697L547 704 547 725 492 717Z']
 }
 
-Object.assign(evMid,{3:138,9:183,10:163,11:123})
+Object.assign(evMid,{3:138,9:183,10:175,11:123})
 Object.assign(evMask,{
 3:['M690 434V250Q690 240 698 240L1221 219Q1249 218 1249 232L1249 688 1232 696 1232 572 1218 563 1215 467Q1200 457 690 434Z',
 'M129 479Q630 548 694 539L1217 464Q1223 509 1219 567L690 704 649 701 132 594Q124 529 130 490Z M579 546L608 549 602 576 572 573Z',
@@ -162,9 +164,9 @@ Object.assign(evMask,{
 9:['M760 409V191Q761 144 807 168Q827 145 854 170Q877 139 902 166Q924 138 950 161Q975 134 1000 161Q1025 130 1054 155Q1080 125 1108 152Q1135 120 1164 149Q1196 116 1223 146Q1251 115 1282 145Q1320 103 1352 153L1362 161 1361 669 1351 674 1351 544 1332 535 1335 446Q1312 430 760 409Z',
 'M96 463Q640 524 711 528L1336 446Q1340 496 1335 539L725 675 695 674 98 574Z M985 532H999V557H985Z M1254 490H1263V510H1254Z',
 'M88 579L98 571 712 673 730 672 1336 536 1351 546 1351 677 720 910 89 738Z M183 596L228 603 228 628 183 620Z M493 650L557 661 557 689 493 678Z'],
-10:['M641 433V253Q641 245 652 245L1178 204 1194 211 1192 643 1185 649 1185 529 1177 524 1181 443Q1145 436 641 433Z',
-'M134 481Q675 514 771 510L1182 445 1178 528 765 684 136 612Q129 540 135 489Z M933 541H948V569H933Z M1120 490H1129V510H1120Z',
-'M129 618L139 609 751 682 772 679 1179 525 1185 532 1185 649 765 944 132 795Z M220 634L287 642 287 668 220 659Z M554 676L644 687 644 718 554 705Z'],
+10:['M701 386V190Q701 180 713 179L1260 158Q1284 157 1284 171L1284 631 1273 641 1272 515 1266 508 1267 420Q1266 415 1234 412L708 386Z',
+'M102 489Q748 577 784 571Q807 571 836 562L1267 424 1266 499Q1265 502 1258 505L799 711Q786 719 747 714L105 598Q99 598 101 554Z M973 569C964 569 962 597 972 597C982 597 984 569 973 569Z M1198 481C1192 481 1191 503 1197 503C1203 503 1205 481 1198 481Z',
+'M105 606L747 725Q780 732 805 721L1266 508Q1274 509 1273 532L1274 640 790 978 95 780 94 622Q94 610 105 606Z M208 638L270 649 270 675 208 664Z M509 697L587 711 588 741 508 726Z'],
 11:['M658 429V290Q658 280 668 280L1188 267 1197 274 1196 569 1183 560 1186 452Q1174 440 658 429Z',
 'M139 486Q655 545 887 548Q1035 512 1186 448L1183 542 897 706 857 705 138 609Q128 518 139 492Z M1000 569H1011V592H1000Z M1143 505H1150V520H1143Z',
 'M130 617L143 606 881 705 900 703 1183 539 1197 564 1198 659 903 942 882 943 112 769Q102 716 108 651L119 640 130 640Z M245 638L295 645 295 665 245 658Z M603 692L674 702 674 724 603 714Z']
@@ -384,3 +386,7 @@ function updateBackToTop(){
 window.addEventListener('scroll',updateBackToTop,{passive:true})
 window.addEventListener('pageshow',updateBackToTop)
 updateBackToTop()
+
+if(location.hash==="#lux") openBed(6)
+
+if(location.hash==="#lion") openBed(10)
